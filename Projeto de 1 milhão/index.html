@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Financeiro Pessoal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Dashboard Financeiro</h1>
+        </header>
+
+        <main>
+            <section class="resumo-cards">
+                <div class="card">
+                    <h3>Orçamento Total</h3>
+                    <p>R$ <span id="display-orcamento-total">0.00</span></p>
+                </div>
+                <div class="card">
+                    <h3>Total Gasto</h3>
+                    <p>R$ <span id="display-total-gasto">0.00</span></p>
+                </div>
+                <div class="card saldo">
+                    <h3>Saldo Restante</h3>
+                    <p>R$ <span id="display-saldo-restante">0.00</span></p>
+                </div>
+            </section>
+
+            <section class="forms-section">
+                <div class="card">
+                    <h2>Definir Orçamento</h2>
+                    <div class="form-group">
+                        <input type="number" id="input-orcamento" placeholder="Ex: 3500.00" />
+                        <button onclick="definirOrcamento()">Salvar Orçamento</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>Adicionar Nova Despesa</h2>
+                    <form id="form-despesa">
+                        <input type="hidden" id="despesa-id">
+                        <div class="form-group">
+                            <input type="text" id="descricao-despesa" placeholder="Descrição" required>
+                            <input type="number" id="valor-despesa" placeholder="Valor" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="date" id="data-despesa" required>
+                            <select id="categoria-despesa" required>
+                                <option value="" disabled selected>Selecione a Categoria</option>
+                                <option value="Alimentação">Alimentação</option>
+                                <option value="Transporte">Transporte</option>
+                                <option value="Moradia">Moradia</option>
+                                <option value="Lazer">Lazer</option>
+                                <option value="Saúde">Saúde</option>
+                                <option value="Outros">Outros</option>
+                            </select>
+                        </div>
+                        <button type="submit" id="btn-adicionar">Adicionar Despesa</button>
+                        <button type="button" id="btn-atualizar" class="hidden" onclick="atualizarDespesa()">Atualizar</button>
+                        <button type="button" id="btn-cancelar" class="hidden" onclick="cancelarEdicao()">Cancelar</button>
+                    </form>
+                </div>
+            </section>
+
+            <section class="dados-section">
+                <div class="card grafico-container">
+                    <h2>Análise por Categoria</h2>
+                    <canvas id="grafico-categorias"></canvas>
+                </div>
+                <div class="card tabela-container">
+                    <h2>Histórico de Despesas</h2>
+                    <table id="tabela-despesas">
+                        <thead>
+                            <tr>
+                                <th>Data</th>
+                                <th>Descrição</th>
+                                <th>Categoria</th>
+                                <th>Valor (R$)</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            </tbody>
+                    </table>
+                    <button class="export-btn" onclick="exportarParaExcel()">Baixar Planilha (Excel)</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
